@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1200, initial-scale=1.0, minimum-scale=0.25, maximum-scale=5.0, user-scalable=yes" />
+  <title>Excel Pro 2007</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-blue">
+  <div class="desktop-viewport">
+    <div id="app" class="excel-window">
+      <!-- TOP CHROME: TITLE BAR & QUICK ACCESS TOOLBAR -->
+      <header class="title-bar">
+        <div class="title-left">
+          <button id="officeBtn" class="office-btn" title="Office Button (File Menu)" aria-label="Office Button" aria-haspopup="true" aria-expanded="false">
+            <span class="office-orb">
+              <svg viewBox="0 0 28 28" class="office-logo" aria-hidden="true">
+                <path d="M5.5 7.5C8 5.2 11 5.4 13.5 7.4L11.7 13.5C9.5 11.7 7 11.8 4.4 13.8Z" fill="#f15b29"/>
+                <path d="M14.7 8C17.2 10 19.7 10 22.4 8L20.6 14.1C18.1 16 15.6 15.9 13 13.9Z" fill="#7cb518"/>
+                <path d="M4.2 15.4C6.8 13.4 9.3 13.3 11.5 15.2L9.7 21.3C7.4 19.4 4.9 19.5 2.4 21.5Z" fill="#00a4ef"/>
+                <path d="M12.6 15.8C15.1 17.8 17.6 17.9 20.2 15.9L18.4 22C15.9 23.9 13.4 23.8 10.8 21.8Z" fill="#ffb900"/>
+              </svg>
+            </span>
+          </button>
+          <div class="qat" role="toolbar" aria-label="Quick Access Toolbar">
+            <button class="qat-btn" id="qatSave" title="Save (Ctrl+S)" aria-label="Save">
+              <svg viewBox="0 0 16 16"><path d="M2 1h10l2 2v11a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="#3a6ea5"/><rect x="4" y="2" width="7" height="4" fill="#e9f2fc"/><rect x="4" y="9" width="8" height="5" fill="#d9e8f8"/><rect x="5" y="10" width="6" height="1" fill="#3a6ea5"/></svg>
+            </button>
+            <button class="qat-btn" id="qatUndo" title="Undo (Ctrl+Z)" aria-label="Undo">
+              <svg viewBox="0 0 16 16"><path d="M6.5 3L2 7.5 6.5 12V9c3.5 0 6 1.2 7.5 4-.5-4.5-3-7.5-7.5-7.5V3z" fill="#2c5aa0"/></svg>
+            </button>
+            <button class="qat-btn" id="qatRedo" title="Redo (Ctrl+Y)" aria-label="Redo">
+              <svg viewBox="0 0 16 16"><path d="M9.5 3L14 7.5 9.5 12V9C6 9 3.5 10.2 2 13c.5-4.5 3-7.5 7.5-7.5V3z" fill="#2c5aa0"/></svg>
+            </button>
+            <button class="qat-btn" id="qatNew" title="New Workbook" aria-label="New Workbook">
+              <svg viewBox="0 0 16 16"><path d="M3 1h7l3 3v11H3V1z" fill="#fff" stroke="#4c6b94"/><path d="M10 1v3h3" fill="#cfe0f5" stroke="#4c6b94"/></svg>
+            </button>
+            <button class="qat-btn" id="qatPrint" title="Print Preview (Ctrl+P)" aria-label="Print Preview">
+              <svg viewBox="0 0 16 16"><rect x="4" y="1" width="8" height="4" fill="#eef4fb" stroke="#4f6d92"/><rect x="1" y="5" width="14" height="6" rx="1" fill="#9fb5cf" stroke="#445f82"/><rect x="4" y="9" width="8" height="6" fill="#fff" stroke="#4f6d92"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="title-center">
+          <span id="workbookTitle">Book1</span><span class="title-sep"> - </span><span>Excel Pro 2007</span>
+        </div>
+
+        <div class="title-right">
+          <button id="fullscreenBtn" class="win-btn" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">□</button>
+          <button id="helpBtn" class="win-btn win-help" title="Formulas & Shortcuts Help" aria-label="Help">?</button>
+        </div>
+      </header>
+
+      <!-- OFFICE BUTTON DROPDOWN MENU -->
+      <div id="officeMenu" class="office-menu hidden" role="menu" aria-label="File Menu">
+        <div class="office-menu-left">
+          <button class="om-item" data-action="new"><span class="om-ico">📄</span><span><strong>New</strong><small>Create blank workbook</small></span></button>
+          <button class="om-item" data-action="open"><span class="om-ico">📂</span><span><strong>Open...</strong><small>Open .ep2007.json workbook</small></span></button>
+          <button class="om-item" data-action="save"><span class="om-ico">💾</span><span><strong>Save</strong><small>Save current workbook (Ctrl+S)</small></span></button>
+          <button class="om-item" data-action="saveas"><span class="om-ico">📥</span><span><strong>Save As...</strong><small>Download workbook file</small></span></button>
+          <div class="om-divider"></div>
+          <button class="om-item" data-action="importCsv"><span class="om-ico">📊</span><span><strong>Import CSV...</strong><small>Load CSV into sheet</small></span></button>
+          <button class="om-item" data-action="exportCsv"><span class="om-ico">📤</span><span><strong>Export as CSV</strong><small>Download active sheet as .csv</small></span></button>
+          <div class="om-divider"></div>
+          <button class="om-item" data-action="printPreview"><span class="om-ico">🔍</span><span><strong>Print Preview</strong><small>Preview pages before printing</small></span></button>
+          <button class="om-item" data-action="print"><span class="om-ico">🖨️</span><span><strong>Print</strong><small>Print active worksheet</small></span></button>
+        </div>
+        <div class="office-menu-right">
+          <div class="om-right-title">Workbook Tools</div>
+          <button class="om-subitem" id="omResetDemo">Load Sample Q4 Sales</button>
+          <button class="om-subitem" id="omOpenShortcuts">Keyboard Shortcuts</button>
+          <button class="om-subitem" id="omOpenFunctions">Function Reference</button>
+          <div class="om-right-title" style="margin-top:12px;">Workbook Info</div>
+          <div class="om-info" id="omWorkbookInfo">
+            Name: Book1<br>
+            Sheets: 3<br>
+            Saved locally in browser
+          </div>
+        </div>
+      </div>
+
+      <!-- RIBBON TAB BAR -->
+      <nav class="ribbon-tabs" role="tablist" aria-label="Ribbon Tabs">
+        <button class="ribbon-tab active" role="tab" data-tab="home" aria-selected="true">Home</button>
+        <button class="ribbon-tab" role="tab" data-tab="insert" aria-selected="false">Insert</button>
+        <button class="ribbon-tab" role="tab" data-tab="pagelayout" aria-selected="false">Page Layout</button>
+        <button class="ribbon-tab" role="tab" data-tab="formulas" aria-selected="false">Formulas</button>
+        <button class="ribbon-tab" role="tab" data-tab="data" aria-selected="false">Data</button>
+        <button class="ribbon-tab" role="tab" data-tab="review" aria-selected="false">Review</button>
+        <button class="ribbon-tab" role="tab" data-tab="view" aria-selected="false">View</button>
+        <button id="collapseRibbonBtn" class="ribbon-collapse-btn" title="Minimize / Expand Ribbon" aria-label="Toggle Ribbon">▴</button>
+      </nav>
+
+      <!-- RIBBON BODY -->
+      <section id="ribbonBody" class="ribbon-body" aria-label="Ribbon Commands">
+        <!-- HOME TAB -->
+        <div class="ribbon-panel active" data-panel="home">
+          <div class="ribbon-group">
+            <div class="group-content row">
+              <button class="r-big-btn" id="btnPaste" title="Paste (Ctrl+V)">
+                <svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="16" rx="1" fill="#e6b85c" stroke="#7c5b1e"/><rect x="9" y="2" width="6" height="4" rx="1" fill="#94a8c0" stroke="#455b75"/><rect x="9" y="8" width="10" height="12" fill="#fff" stroke="#3f628c"/><path d="M11 11h6M11 14h6M11 17h4" stroke="#5b84b7" stroke-width="1.4"/></svg>
+                <span>Paste</span>
+              </button>
+              <div class="group-col">
+                <button class="r-sm-btn" id="btnCut" title="Cut (Ctrl+X)">✂ Cut</button>
+                <button class="r-sm-btn" id="btnCopy" title="Copy (Ctrl+C)">📋 Copy</button>
+                <button class="r-sm-btn" id="btnFormatPainter" title="Format Painter">🖌 Format</button>
+              </div>
+            </div>
+            <div class="group-label">Clipboard</div>
+          </div>
+
+          <div class="ribbon-group">
+            <div class="group-content col">
+              <div class="group-row">
+                <select id="fontFamily" class="r-select" title="Font Family" style="width:118px">
+                  <option value="Calibri, Arial, sans-serif">Calibri</option>
+                  <option value="Arial, sans-serif">Arial</option>
+                  <option value="'Segoe UI', sans-serif">Segoe UI</option>
+                  <option value="Tahoma, sans-serif">Tahoma</option>
+                  <option value="Verdana, sans-serif">Verdana</option>
+                  <option value="'Times New Roman', serif">Times New Roman</option>
+                  <option value="Georgia, serif">Georgia</option>
+                  <option value="'Courier New', monospace">Courier New</option>
+                </select>
+                <select id="fontSize" class="r-select" title="Font Size" style="width:48px">
+                  <option>9</option>
+                  <option>10</option>
+                  <option selected>11</option>
+                  <option>12</option>
+                  <option>14</option>
+                  <option>16</option>
+                  <option>18</option>
+                  <option>20</option>
+                  <option>24</option>
+                  <option>28</option>
+                </select>
+                <button class="r-icon-btn" id="btnFontUp" title="Increase Font Size">A▲</button>
+                <button class="r-icon-btn" id="btnFontDown" title="Decrease Font Size">A▼</button>
+              </div>
+              <div class="group-row">
+                <button class="r-icon-btn fmt-toggle" id="btnBold" title="Bold (Ctrl+B)"><b>B</b></button>
+                <button class="r-icon-btn fmt-toggle" id="btnItalic" title="Italic (Ctrl+I)"><i>I</i></button>
+                <button class="r-icon-btn fmt-toggle" id="btnUnderline" title="Underline (Ctrl+U)"><u>U</u></button>
+                <span class="r-sep"></span>
+                <div class="dropdown-wrap">
+                  <button class="r-icon-btn" id="btnBorders" title="Borders">⊞ ▾</button>
+                  <div class="r-dropdown hidden" id="bordersMenu">
+                    <button data-border="all">All Borders</button>
+                    <button data-border="outer">Outside Borders</button>
+                    <button data-border="thick-outer">Thick Box Border</button>
+                    <button data-border="bottom">Bottom Border</button>
+                    <button data-border="top-double">Top &amp; Double Bottom</button>
+                    <button data-border="none">No Border</button>
+                  </div>
+                </div>
+                <label class="color-picker-btn" title="Fill Color">
+                  <span class="cp-glyph">🪣</span>
+                  <span class="cp-bar" id="fillColorBar" style="background:#ffff00"></span>
+                  <input type="color" id="fillColor" value="#ffff00" aria-label="Cell Fill Color" />
+                </label>
+                <label class="color-picker-btn" title="Font Color">
+                  <span class="cp-glyph" style="font-weight:700">A</span>
+                  <span class="cp-bar" id="fontColorBar" style="background:#c00000"></span>
+                  <input type="color" id="fontColor" value="#c00000" aria-label="Font Color" />
+                </label>
+              </div>
+            </div>
+            <div class="group-label">Font</div>
+          </div>
+
+          <div class="ribbon-group">
+            <div class="group-content col">
+              <div class="group-row">
+                <button class="r-icon-btn align-btn" data-valign="top" title="Top Align">⬆</button>
+                <button class="r-icon-btn align-btn" data-valign="middle" title="Middle Align">↕</button>
+                <button class="r-icon-btn align-btn" data-valign="bottom" title="Bottom Align">⬇</button>
+                <span class="r-sep"></span>
+                <button class="r-sm-btn" id="btnWrapText" title="Wrap Text">↩ Wrap</button>
+              </div>
+              <div class="group-row">
+                <button class="r-icon-btn align-btn" data-halign="left" title="Align Left">≡</button>
+                <button class="r-icon-btn align-btn" data-halign="center" title="Center">≣</button>
+                <button class="r-icon-btn align-btn" data-halign="right" title="Align Right">⫶</button>
+                <span class="r-sep"></span>
+                <button class="r-sm-btn" id="btnMerge" title="Merge &amp; Center">⬌ Merge &amp; Center</button>
+              </div>
+            </div>
+            <div class="group-label">Alignment</div>
+          </div>
+
+          <div class="ribbon-group">
+            <div class="group-content col">
+              <div class="group-row">
+                <select id="numberFormat" class="r-select" title="Number Format" style="width:112px">
+                  <option value="general">General</option>
+                  <option value="number">Number</option>
+                  <option value="currency">Currency</option>
+                  <option value="percentage">Percentage</option>
+                  <option value="date">Date</option>
+                  <option value="text">Text</option>
+                </select>
+              </div>
+              <div class="group-row">
+                <button class="r-icon-btn" id="btnCurrency" title="Currency Format">$</button>
+                <button class="r-icon-btn" id="btnPercent" title="Percent Format">%</button>
+                <button class="r-icon-btn" id="btnComma" title="Comma Style">,</button>
+                <button class="r-icon-btn" id="btnDecInc" title="Increase Decimal">.0+</button>
+                <button class="r-icon-btn" id="btnDecDec" title="Decrease Decimal">.0-</button>
+              </div>
+            </div>
+            <div class="group-label">Number</div>
+          </div>
+
+          <div class="ribbon-group">
+            <div class="group-content col">
+              <div class="group-row">
+                <button class="r-sm-btn" id="btnInsertRow" title="Insert Row Above">➕ Row</button>
+                <button class="r-sm-btn" id="btnInsertCol" title="Insert Column Left">➕ Col</button>
+              </div>
+              <div class="group-row">
+                <button class="r-sm-btn" id="btnDeleteRow" title="Delete Selected Row">➖ Row</button>
+                <button class="r-sm-btn" id="btnDeleteCol" title="Delete Selected Column">➖ Col</button>
+              </div>
+            </div>
+            <div class="group-label">Cells</div>
+          </div>
+
+          <div class="ribbon-group">
+            <div class="group-content row">
+              <button class="r-big-btn" id="btnAutoSum" title="AutoSum (SUM)">
+                <svg viewBox="0 0 24 24"><path d="M18 5H7l6 7-6 7h11" fill="none" stroke="#1f4e8c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>AutoSum</span>
+              </button>
+              <div class="group-col">
+                <button class="r-sm-btn" id="btnFindReplace" title="Find &amp; Replace (Ctrl+F)">🔎 Find &amp; Replace</button>
+                <button class="r-sm-btn" id="btnClearCells" title="Clear Contents">🧹 Clear Cells</button>
+                <button class="r-sm-btn" id="btnClearAll" title="Clear Contents &amp; Format">✕ Clear All</button>
+              </div>
+            </div>
+            <div class="group-label">Editing</div>
+          </div>
+        </div>
+
+        <!-- INSERT TAB -->
+        <div class="ribbon-panel" data-panel="insert">
+          <div class="ribbon-group">
+            <div class="group-content row">
+              <button class="r-big-btn" id="btnInsertTable" title="Format selected range as Table">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="#e9f2fc" stroke="#2f5c94"/><rect x="3" y="4" width="18" height="5" fill="#4f81bd"/><path d="M3 14h18M9 9v11M15 9v11" stroke="#4f81bd"/></svg>
+                <span>Table</span>
+              </button>
+            </div>
+            <div class="group-label">Tables</div>
+          </div>
+
+          <div class="ribbon-group">
+            <div class="group-content row">
+              <button class="r-big-btn" id="btnChartBar" title="Insert Bar/Column Chart">
+                <svg viewBox="0 0 24 24"><rect x="4" y="11" width="4" height="9" fill="#4f81bd"/><rect x="10" y="5" width="4" height="15" fill="#c0504d"/><rect x="16" y="8" width="4" height="12" fill="#9bbb59"/><path d="M2 20h20" stroke="#3e5b80"/></svg>
+                <span>Bar Chart</span>
+              </button>
+              <button class="r-big-btn" id="btnChartLine" title="Insert Line Chart">
+                <svg viewBox="0 0 24 24"><path d="M3 17l5-6 5 3 8-9" fill="none" stroke="#4f81bd" stroke-width="2.2"/><path d="M3 19l5-3 5-5 8 1" fill="none" stroke="#c0504d" stroke-width="2"/><path d="M2 20h20M2 4v16" stroke="#3e5b80"/></svg>
+                <span>Line Chart</span>
+              </button>
+              <button class="r-big-btn" id="btnChartPie" title="Insert Pie Chart">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="#4f81bd"/><path d="M12 12V3.5A8.5 8.5 0 0 1 20.5 12Z" fill="#c0504d"/><path d="M12 12l8.5 0A8.5 8.5 0 0 1 12 20.5Z" fill="#9bbb59"/></svg>
+                <span>Pie Chart</span>
+              </button>
+            </div>
+            <div class="group-label">Charts</div>
+          </div>
+
+          <div class="ribbon-group">
+            <div class="group-content row">
+              <button class="r-big-btn" id="btnInsertPicture" title="Insert Picture from File">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1" fill="#d9ecff" stroke="#355e91"/><circle cx="8.5" cy="9" r="2" fill="#f7c948"/><path d="M4 18l5-5 4 4 3-3 4 4Z" fill="#5e9a42"/></svg>
+                <span>Picture</span>
+              </button>
+              <div class="dropdown-wrap">
+                <button class="r-big-btn" id="btnInsertShape" title="Insert Shape">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="4" width="10" height="9" fill="#4f81bd" stroke="#294c7a"/><circle cx="15.5" cy="14.5" r="5" fill="#c0504d" stroke="#7a2c2a"/></svg>
+                  <span>Shapes ▾</span>
+                </button>
+                <div class="r-dropdown hidden" id="shapesMenu">
+                  <button data-shape="rect">▭ Rectangle</button>
+                  <button data-shape="roundrect">▢ Rounded Rectangle</button>
+                  <button data-shape="oval">◯ Circle / Oval</button>
+                  <button data-shape="triangle">△ Triangle</button>
+                  <button data-shape="arrow">➡ Right Arrow</button>
+                  <button data-shape="star">★ Star</button>
+                  <button data-shape="callout">💬 Callout Box</button>
+                </div>
+              </div>
+            </div>
+            <div class="group-label">Illustrations</div>
+          </div>
+        </div>
+
+        <!-- PAGE LAYOUT TAB -->
+        <div class="ribbon-panel" data-panel="pagelayout">
+          <div class="ribbon-group">
+            <div class="group-content row">
+              <button class="r-big-btn" data-theme="blue" title="Office 2007 Blue Theme">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="#3a6ea5"/><rect x="6" y="7" width="12" height="10" fill="#d9e7f8"/></svg>
+                <span>Blue</span>
+              </button>
+              <button class="r-big-btn" data-theme="silver" title="Office 2007 Silver Theme">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="#707882"/><rect x="6" y="7" width="12" height="10" fill="#e6e9ed"/></svg>
+                <span>Silver</span>
+              </button>
+              <button class="r-big-btn" data-theme="green" title="Classic Green Theme">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="#2e7d4f"/><rect x="6" y="7" width="12" height="10" fill="#dff2e7"/></svg>
+                <span>Green</span>
+              </button>
+            </div>
+            <div class="group-label">Themes</div>
+          </div>
+
+          <div class="ribbon-group">
+            <div class="group-content col">
+              <div class="group-row">
+                <label class="r-inline-label">Orientation:
+                  <select id="pageOrientation" class="r-select">
+                    <option value="portrait">Portrait</option>
+                    <option value="landscape" selected>Landscape</option>
+                  </select>
+                </label>
+              </div>
+              <div class="group-row">
+                <label class="r-inline-label">Margins:
+                  <select id="pageMargins" class="r-select">
+                    <option value="normal">Normal</option>
+                    <option value="narrow">Narrow</option>
+                    <option value="wide">Wide</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <div class="group-label">Page Setup</div>
+          </div>
+
+          <div class="ribbon-group">
+            <div class="group-content col">
+              <label class="r-check"><input type="checkbox" id="chkPrintGrid" checked /> Print Gridlines</label>
+              <label class="r-check"><input type="checkbox" id="chkPrintHeadings" checked /> Print Headings</label>
+            </div>
+            <div class="group-label">Sheet Options</div>
+          </div>
+
+          <div class="ribbon-group">
+            <div class="group-content row">
+              <button class="r-big-btn" id="btnLayoutPrintPreview" title="Open Print Preview">
+                <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" fill="#fff" stroke="#3c5e8a"/><path d="M7 7h10M7 11h10M7 15h6" stroke="#5b84b7" stroke-width="1.5"/></svg>
+                <span>Print Preview</span>
+              </button>
+            </div>
+            <div class="group-label">Print</div>
+          </div>
+        </div>
+
+        <!-- FORMULAS TAB -->
+        <div class="ribbon-panel" data-panel="formulas">
+          <div class="ribbon-group">
+            <div class="group-content row">
+              <button class="r-big-btn" id="btnInsertFn" title="Insert Function Dialog">
+                <svg viewBox="0 0 24 24"><text x="4" y="18" font-family="Georgia,serif" font-style="italic" font-size="18" font-weight="bold" fill="#1f4e8c">fx</text></svg>
+                <span>Insert Function</span>
+              </button>
+              <button class="r-big-btn fn-quick" data-fn="SUM">
+                <svg viewBox="0 0 24 24"><path d="M18 5H7l6 7-6 7h11" fill="none" stroke="#1f4e8c" stroke-width="2.4"/></svg>
+                <span>SUM</span>
+              </button>
+            </div>
+            <div class="group-label">Function Library</div>
+          </div>
+
+          <div class="ribbon-group">
+            <div class="group-content col">
+              <div class="group-row">
+                <button class="r-sm-btn fn-quick" data-fn="AVERAGE">AVERAGE</button>
+                <button class="r-sm-btn fn-quick" data-fn="MIN">MIN</button>
+                <button class="r-sm-btn fn-quick" data-fn="MAX">MAX</button>
+                <button class="r-sm-btn fn-quick" data-fn="COUNT">COUNT</button>
+              </div>
+              <div class="group-row">
+                <button class="r-sm-btn fn-quick" data-fn="COUNTA">COUNTA</button>
+                <button class="r-sm-btn fn-quick" data-fn="IF">IF</button>
+                <button class="r-sm-btn fn-quick" data-fn="PRODUCT">PRODUCT</button>
+                <button class="r-sm-btn fn-quick" data-fn="ROUND">ROUND</button>
+              </div>
+            </div>
+            <div class="group-label">Quick Formulas</div>
+          </div>
+
+          <div class="ribbon-group">
+            <div class="group-content col">
+              <button class="r-sm-btn" id="btnShowFormulas">ƒ Show Formulas</button>
+              <button class="r-sm-btn" id="btnRecalc">⟳ Recalculate All</button>
+            </div>
+            <div class="group-label">Formula Auditing</div>
+          </div>
+        </div>
+
+        <!-- DATA TAB -->
+        <div class="ribbon-panel" data-panel="data">
+          <div class="ribbon-group">
+            <div class="group-content row">
+              <button class="r-big-btn" id="btnSortAsc" title="Sort Ascending (A to Z)">
+                <svg viewBox="0 0 24 24"><text x="3" y="11" font-size="9" font-weight="bold" fill="#1f4e8c">A</text><text x="3" y="20" font-size="9" font-weight="bold" fill="#c0504d">Z</text><path d="M16 5v14M13 16l3 3 3-3" fill="none" stroke="#1f4e8c" stroke-width="1.8"/></svg>
+                <span>Sort A→Z</span>
+              </button>
+              <button class="r-big-btn" id="btnSortDesc" title="Sort Descending (Z to A)">
+                <svg viewBox="0 0 24 24"><text x="3" y="11" font-size="9" font-weight="bold" fill="#c0504d">Z</text><text x="3" y="20" font-size="9" font-weight="bold" fill="#1f4e8c">A</text><path d="M16 19V5M13 8l3-3 3 3" fill="none" stroke="#1f4e8c" stroke-width="1.8"/></svg>
+                <span>Sort Z→A</span>
+              </button>
+            </div>
+            <div class="group-label">Sort</div>
+          </div>
+
+          <div class="ribbon-group">
+            <div class="group-content row">
+              <button class="r-big-btn" id="btnRemoveDupes" title="Remove Duplicate Rows in Selection">
+                <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="4" fill="#4f81bd"/><rect x="4" y="10" width="16" height="4" fill="#dce6f2"/><rect x="4" y="16" width="16" height="4" fill="#c0504d" opacity=".75"/><path d="M6 12l12 6" stroke="#7a1f1d" stroke-width="2"/></svg>
+                <span>Dedupe</span>
+              </button>
+              <button class="r-big-btn" id="btnDataImportCsv" title="Import CSV File">
+                <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" fill="#eef6ee" stroke="#2e7d4f"/><path d="M12 16V8M8.5 11.5L12 8l3.5 3.5" fill="none" stroke="#2e7d4f" stroke-width="2"/></svg>
+                <span>Import CSV</span>
+              </button>
+              <button class="r-big-btn" id="btnDataExportCsv" title="Export Active Sheet to CSV">
+                <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" fill="#eef4fc" stroke="#2c5aa0"/><path d="M12 8v8M8.5 12.5L12 16l3.5-3.5" fill="none" stroke="#2c5aa0" stroke-width="2"/></svg>
+                <span>Export CSV</span>
+              </button>
+            </div>
+            <div class="group-label">Data Tools</div>
+          </div>
+        </div>
+
+        <!-- REVIEW TAB -->
+        <div class="ribbon-panel" data-panel="review">
+          <div class="ribbon-group">
+            <div class="group-content row">
+              <button class="r-big-btn" id="btnErrorCheck" title="Scan worksheet for formula errors">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="#fff4d6" stroke="#c88a1e"/><path d="M12 7v6M12 16v1" stroke="#b56500" stroke-width="2.2" stroke-linecap="round"/></svg>
+                <span>Error Check</span>
+              </button>
+            </div>
+            <div class="group-label">Proofing</div>
+          </div>
+
+          <div class="ribbon-group">
+            <div class="group-content row">
+              <button class="r-big-btn" id="btnAddComment" title="Add or Edit Cell Comment">
+                <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z" fill="#fff8b0" stroke="#b5972a"/></svg>
+                <span>Comment</span>
+              </button>
+              <button class="r-big-btn" id="btnDelComment" title="Delete Cell Comment">
+                <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z" fill="#f3f3f3" stroke="#888"/><path d="M9 8l6 6M15 8l-6 6" stroke="#b33939" stroke-width="2"/></svg>
+                <span>Delete Note</span>
+              </button>
+            </div>
+            <div class="group-label">Comments</div>
+          </div>
+
+          <div class="ribbon-group">
+            <div class="group-content row">
+              <button class="r-big-btn" id="btnProtectSheet" title="Lock / Unlock Editing on Current Sheet">
+                <svg viewBox="0 0 24 24"><rect x="6" y="10" width="12" height="10" rx="1.5" fill="#f2cf71" stroke="#8b6914"/><path d="M9 10V7a3 3 0 0 1 6 0v3" fill="none" stroke="#5b6e84" stroke-width="2"/></svg>
+                <span id="protectLabel">Protect Sheet</span>
+              </button>
+            </div>
+            <div class="group-label">Changes</div>
+          </div>
+        </div>
+
+        <!-- VIEW TAB -->
+        <div class="ribbon-panel" data-panel="view">
+          <div class="ribbon-group">
+            <div class="group-content row">
+              <button class="r-big-btn" id="btnViewNormal">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" fill="#fff" stroke="#3c5e8a"/><path d="M3 9h18M9 4v16" stroke="#8aa8cc"/></svg>
+                <span>Normal</span>
+              </button>
+              <button class="r-big-btn" id="btnViewPreview">
+                <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" fill="#fff" stroke="#3c5e8a"/><rect x="6" y="6" width="12" height="8" fill="#dce8f8" stroke="#6c90bf"/></svg>
+                <span>Print Preview</span>
+              </button>
+            </div>
+            <div class="group-label">Workbook Views</div>
+          </div>
+
+          <div class="ribbon-group">
+            <div class="group-content col">
+              <label class="r-check"><input type="checkbox" id="chkViewGrid" checked /> Gridlines</label>
+              <label class="r-check"><input type="checkbox" id="chkViewFormulaBar" checked /> Formula Bar</label>
+              <label class="r-check"><input type="checkbox" id="chkViewHeadings" checked /> Headings</label>
+            </div>
+            <div class="group-label">Show / Hide</div>
+          </div>
+
+          <div class="ribbon-group">
+            <div class="group-content row">
+              <button class="r-sm-btn" id="btnZoom75">75%</button>
+              <button class="r-sm-btn" id="btnZoom100">100%</button>
+              <button class="r-sm-btn" id="btnZoom125">125%</button>
+              <button class="r-sm-btn" id="btnZoom150">150%</button>
+            </div>
+            <div class="group-label">Zoom</div>
+          </div>
+
+          <div class="ribbon-group">
+            <div class="group-content col">
+              <button class="r-sm-btn" id="btnAddMoreRows">+ 20 Rows</button>
+              <button class="r-sm-btn" id="btnAddMoreCols">+ 5 Columns</button>
+            </div>
+            <div class="group-label">Grid Size</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FORMULA BAR -->
+      <div id="formulaBarRow" class="formula-bar-row">
+        <input id="nameBox" class="name-box" type="text" value="A1" title="Name Box - type cell reference and press Enter" aria-label="Name Box" />
+        <div class="fb-divider"></div>
+        <div class="fb-buttons">
+          <button id="fbCancel" class="fb-btn" title="Cancel (Esc)" aria-label="Cancel edit">✕</button>
+          <button id="fbConfirm" class="fb-btn fb-check" title="Enter" aria-label="Confirm edit">✓</button>
+          <button id="fbFx" class="fb-btn fb-fx" title="Insert Function" aria-label="Insert Function"><i>fx</i></button>
+        </div>
+        <div class="fb-divider"></div>
+        <input id="formulaInput" class="formula-input" type="text" placeholder="Enter value or formula (e.g. =SUM(B2:B5))" aria-label="Formula Bar" />
+      </div>
+
+      <!-- MAIN SPREADSHEET VIEWPORT -->
+      <main id="gridViewport" class="grid-viewport" tabindex="0">
+        <div id="sheetStage" class="sheet-stage">
+          <table id="gridTable" class="grid-table" cellspacing="0" cellpadding="0"></table>
+          <div id="objectsLayer" class="objects-layer" aria-label="Inserted charts, pictures, and shapes"></div>
+        </div>
+        <!-- Inline Cell Editor -->
+        <textarea id="cellEditor" class="cell-editor hidden" spellcheck="false" aria-label="Cell editor"></textarea>
+      </main>
+
+      <!-- SHEET TABS BAR -->
+      <div class="sheet-bar">
+        <div class="sheet-nav">
+          <button id="sheetPrevBtn" title="Previous Sheet">◂</button>
+          <button id="sheetNextBtn" title="Next Sheet">▸</button>
+        </div>
+        <div id="sheetTabs" class="sheet-tabs" role="tablist" aria-label="Worksheets"></div>
+        <button id="addSheetBtn" class="add-sheet-btn" title="Insert Worksheet" aria-label="Insert Worksheet">+</button>
+        <div class="sheet-bar-spacer"></div>
+        <div id="protectedBadge" class="protected-badge hidden">🔒 Sheet Protected</div>
+      </div>
+
+      <!-- STATUS BAR -->
+      <footer class="status-bar">
+        <div class="status-left">
+          <span id="statusMode">Ready</span>
+          <span id="statusHint" class="status-hint">Pinch or scroll horizontally on mobile to view full PC workspace</span>
+        </div>
+        <div class="status-right">
+          <span id="selectionStats" class="sel-stats"></span>
+          <div class="status-views">
+            <button id="sbNormal" title="Normal View">▦</button>
+            <button id="sbPreview" title="Print Preview">▤</button>
+          </div>
+          <div class="zoom-control">
+            <span id="zoomLabel">100%</span>
+            <button id="zoomMinus" title="Zoom Out">−</button>
+            <input id="zoomSlider" type="range" min="60" max="160" step="5" value="100" aria-label="Zoom" />
+            <button id="zoomPlus" title="Zoom In">+</button>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- CONTEXT MENU -->
+  <div id="contextMenu" class="context-menu hidden" role="menu">
+    <button data-ctx="cut">✂ Cut <span>Ctrl+X</span></button>
+    <button data-ctx="copy">📋 Copy <span>Ctrl+C</span></button>
+    <button data-ctx="paste">📥 Paste <span>Ctrl+V</span></button>
+    <div class="ctx-sep"></div>
+    <button data-ctx="insertRow">➕ Insert Row Above</button>
+    <button data-ctx="deleteRow">➖ Delete Row</button>
+    <button data-ctx="insertCol">➕ Insert Column Left</button>
+    <button data-ctx="deleteCol">➖ Delete Column</button>
+    <div class="ctx-sep"></div>
+    <button data-ctx="merge">⬌ Merge &amp; Center</button>
+    <button data-ctx="comment">💬 Add/Edit Comment</button>
+    <button data-ctx="clear">🧹 Clear Contents</button>
+  </div>
+
+  <!-- SHEET TAB CONTEXT MENU -->
+  <div id="tabContextMenu" class="context-menu hidden" role="menu">
+    <button data-tabctx="rename">Rename</button>
+    <button data-tabctx="duplicate">Duplicate</button>
+    <button data-tabctx="delete">Delete</button>
+  </div>
+
+  <!-- FIND & REPLACE MODAL -->
+  <div id="findModal" class="dialog hidden" role="dialog" aria-label="Find and Replace">
+    <div class="dialog-title">
+      <span>Find and Replace</span>
+      <button class="dialog-close" data-close="findModal">✕</button>
+    </div>
+    <div class="dialog-body">
+      <div class="form-row">
+        <label for="findInput">Find what:</label>
+        <input id="findInput" type="text" placeholder="Text or number to find" />
+      </div>
+      <div class="form-row">
+        <label for="replaceInput">Replace with:</label>
+        <input id="replaceInput" type="text" placeholder="Replacement text" />
+      </div>
+      <div class="form-row inline">
+        <label><input id="findMatchCase" type="checkbox" /> Match case</label>
+      </div>
+      <div id="findResultMsg" class="dialog-msg"></div>
+      <div class="dialog-actions">
+        <button class="d-btn" id="btnFindNext">Find Next</button>
+        <button class="d-btn" id="btnReplaceOne">Replace</button>
+        <button class="d-btn" id="btnReplaceAll">Replace All</button>
+        <button class="d-btn" data-close="findModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSERT FUNCTION MODAL -->
+  <div id="fnModal" class="dialog hidden" role="dialog" aria-label="Insert Function">
+    <div class="dialog-title">
+      <span>Insert Function</span>
+      <button class="dialog-close" data-close="fnModal">✕</button>
+    </div>
+    <div class="dialog-body">
+      <div class="form-row">
+        <label for="fnSelect">Select a function:</label>
+        <select id="fnSelect" size="6" class="fn-list">
+          <option value="SUM" selected>SUM(range) — Adds all numbers</option>
+          <option value="AVERAGE">AVERAGE(range) — Arithmetic mean</option>
+          <option value="MIN">MIN(range) — Smallest numeric value</option>
+          <option value="MAX">MAX(range) — Largest numeric value</option>
+          <option value="COUNT">COUNT(range) — Count numeric cells</option>
+          <option value="COUNTA">COUNTA(range) — Count non-empty cells</option>
+          <option value="IF">IF(cond, true_val, false_val) — Conditional logic</option>
+          <option value="PRODUCT">PRODUCT(range) — Multiplies numbers</option>
+          <option value="ROUND">ROUND(number, digits) — Rounds number</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="fnArgsInput">Arguments:</label>
+        <input id="fnArgsInput" type="text" placeholder="e.g. B2:B5" />
+      </div>
+      <div id="fnDesc" class="dialog-hint">Adds all the numbers in a range of cells.</div>
+      <div class="dialog-actions">
+        <button class="d-btn primary" id="btnApplyFn">Insert Formula</button>
+        <button class="d-btn" data-close="fnModal">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GENERIC INPUT MODAL -->
+  <div id="promptModal" class="dialog hidden" role="dialog" aria-modal="true">
+    <div class="dialog-title">
+      <span id="promptTitle">Input</span>
+      <button class="dialog-close" data-close="promptModal">✕</button>
+    </div>
+    <div class="dialog-body">
+      <div class="form-row">
+        <label id="promptLabel" for="promptInput">Value:</label>
+        <input id="promptInput" type="text" />
+      </div>
+      <div class="dialog-actions">
+        <button class="d-btn primary" id="promptOk">OK</button>
+        <button class="d-btn" data-close="promptModal">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINT PREVIEW MODAL -->
+  <div id="printModal" class="dialog wide hidden" role="dialog" aria-label="Print Preview">
+    <div class="dialog-title">
+      <span>Print Preview — Excel Pro 2007</span>
+      <button class="dialog-close" data-close="printModal">✕</button>
+    </div>
+    <div class="dialog-body">
+      <div class="print-toolbar">
+        <button class="d-btn primary" id="btnDoPrint">🖨️ Print</button>
+        <button class="d-btn" data-close="printModal">Close Preview</button>
+        <span id="printMeta" class="print-meta"></span>
+      </div>
+      <div class="print-paper-wrap">
+        <div id="printPaper" class="print-paper"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HELP / SHORTCUTS MODAL -->
+  <div id="helpModal" class="dialog wide hidden" role="dialog" aria-label="Excel Pro 2007 Help">
+    <div class="dialog-title">
+      <span>Excel Pro 2007 — Functions &amp; Shortcuts</span>
+      <button class="dialog-close" data-close="helpModal">✕</button>
+    </div>
+    <div class="dialog-body help-body">
+      <h4>Supported Formulas</h4>
+      <table class="help-table">
+        <tr><th>Function</th><th>Example</th><th>Description</th></tr>
+        <tr><td><code>SUM</code></td><td><code>=SUM(B2:B6)</code></td><td>Sum of values</td></tr>
+        <tr><td><code>AVERAGE</code></td><td><code>=AVERAGE(B2:B6)</code></td><td>Average of numeric values</td></tr>
+        <tr><td><code>MIN / MAX</code></td><td><code>=MIN(B2:B6)</code></td><td>Minimum / maximum value</td></tr>
+        <tr><td><code>COUNT / COUNTA</code></td><td><code>=COUNT(B2:B6)</code></td><td>Count numeric / non-empty cells</td></tr>
+        <tr><td><code>IF</code></td><td><code>=IF(E2&gt;500,"High","Low")</code></td><td>Conditional branch</td></tr>
+        <tr><td><code>PRODUCT</code></td><td><code>=PRODUCT(B2,C2)</code></td><td>Multiplies arguments</td></tr>
+        <tr><td><code>ROUND</code></td><td><code>=ROUND(E2,2)</code></td><td>Rounds to N decimal places</td></tr>
+      </table>
+      <h4>Keyboard Shortcuts</h4>
+      <div class="shortcut-grid">
+        <div><kbd>Ctrl+C</kbd> / <kbd>X</kbd> / <kbd>V</kbd> Copy, Cut, Paste</div>
+        <div><kbd>Ctrl+Z</kbd> / <kbd>Y</kbd> Undo / Redo</div>
+        <div><kbd>Ctrl+S</kbd> Save Workbook</div>
+        <div><kbd>Ctrl+F</kbd> / <kbd>H</kbd> Find &amp; Replace</div>
+        <div><kbd>Ctrl+B</kbd> / <kbd>I</kbd> / <kbd>U</kbd> Bold, Italic, Underline</div>
+        <div><kbd>Ctrl+P</kbd> Print Preview</div>
+        <div><kbd>Ctrl+A</kbd> Select All Cells</div>
+        <div><kbd>F2</kbd> Edit Active Cell</div>
+        <div><kbd>Delete</kbd> Clear Selected Cells</div>
+        <div><kbd>Enter</kbd> / <kbd>Tab</kbd> Move Selection</div>
+      </div>
+      <div class="dialog-actions">
+        <button class="d-btn primary" data-close="helpModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIDDEN FILE INPUTS -->
+  <input id="openWorkbookInput" type="file" accept=".json,.ep2007" hidden />
+  <input id="importCsvInput" type="file" accept=".csv,text/csv" hidden />
+  <input id="insertImageInput" type="file" accept="image/*" hidden />
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
